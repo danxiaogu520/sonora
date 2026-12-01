@@ -33,10 +33,10 @@ pub use models::SearchPart;
 pub use models::{
     Album, AlbumCatalogue, AlbumDetail, Arrival, Artist, ArtistCatalogue, ArtistProfile, ArtistRef,
     Contributor, CoverSize, Credit, Found, Genre, GenreDetail, GenreItem, GenreSection, HomeFeed,
-    ImportedPlaylist, Lyrics, LyricsHit, LyricsLane, LyricsLine, LyricsQuery, LyricsWord,
-    PinOutcome, PinTarget, PinTargetKind, Playlist, PlaylistDetail, ReleaseType, RomanizedText,
-    SavedArtist, ScanReport, Track, TrackKey, TrackTags, UserDetail, UserProfile, Voice,
-    WritingSystem,
+    ImportedPlaylist, LyricTranslation, Lyrics, LyricsHit, LyricsLane, LyricsLine, LyricsQuery,
+    LyricsWord, PinOutcome, PinTarget, PinTargetKind, Playlist, PlaylistDetail, ReleaseType,
+    RomanizedText, SavedArtist, ScanReport, Track, TrackKey, TrackTags, UserDetail, UserProfile,
+    Voice, WritingSystem,
 };
 pub use redact::redact;
 pub use smart::{
@@ -751,9 +751,6 @@ pub enum Normalisation {
     Off,
     /// A fixed gain in decibels, zero when nothing says how loud the track is.
     Gain(f32),
-    /// Spotify's players, librespot and Soloist, normalise inside themselves with a limiter, so
-    /// the gain is not known and changes with the music.
-    Limited,
 }
 
 /// What a server that converts audio on request is asked to send. Only Subsonic honours it, and
